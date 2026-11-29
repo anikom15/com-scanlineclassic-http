@@ -44,6 +44,16 @@ nav {
 }
 nav a[aria-current="page"], nav a[aria-current="location"] { color: #ffff80; font-weight: bold; }
 
+.toc {
+  display: block;
+  margin: 1rem 0 2rem;
+  padding: .75rem 1rem;
+  border: 1px solid #777;
+}
+.toc h2 { margin: .25rem 0 .5rem; }
+.toc ul { margin: .25rem 0; padding-left: 1.25rem; }
+.toc li { margin: .2rem 0; }
+
 h1, h2 { line-height: 1.2; }
 h1 { font-size: 1.5rem; }
 h2 { color: #ffff80; font-size: 1.15rem; }

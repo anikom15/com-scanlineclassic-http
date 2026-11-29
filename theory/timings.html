@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Estimated Super Famicom and Super Nintendo NTSC, PAL, and PAL-M clock, horizontal, field, and frame timings for interlaced and non-interlaced modes.">
+  <meta name="description" content="Reference timings for Super Famicom and Mega Drive (Genesis) systems, including NTSC, PAL, PAL-M, and PAL-N clock, scanline, field, and frame rates.">
   <meta name="color-scheme" content="dark">
   <title>Estimated Timings | Scanline Classic Reference</title>
   <link rel="canonical" href="https://www.scanlineclassic.com/theory/timings.html">
@@ -30,6 +30,42 @@
     <p><a href="../reference.html">Reference</a></p>
     <h1>Estimated Timings of Popular Systems</h1>
 
+    <nav class="toc" aria-labelledby="toc-heading">
+      <h2 id="toc-heading">On this page</h2>
+      <ul>
+        <li><a href="#canonical-timings">Canonical Timings</a>
+          <ul>
+            <li><a href="#canonical-ntsc">Canonical NTSC</a></li>
+            <li><a href="#canonical-pal">Canonical PAL</a></li>
+          </ul>
+        </li>
+        <li><a href="#consoles">Consoles</a>
+          <ul>
+            <li><a href="#generation-4">Generation 4</a>
+              <ul>
+                <li><a href="#megadrive">Mega Drive (Genesis)</a>
+                  <ul>
+                    <li><a href="#megadrive-ntsc">NTSC</a></li>
+                    <li><a href="#megadrive-pal">PAL</a></li>
+                    <li><a href="#megadrive-pal-m">PAL-M</a></li>
+                    <li><a href="#megadrive-pal-n">PAL-N</a></li>
+                  </ul>
+                </li>
+                <li><a href="#super-famicom">Super Famicom (Super Nintendo Entertainment System)</a>
+                  <ul>
+                    <li><a href="#sfc-ntsc">NTSC</a></li>
+                    <li><a href="#sfc-pal">PAL</a></li>
+                    <li><a href="#sfc-pal-m">PAL-M</a></li>
+                    <li><a href="#sfc-pal-n">PAL-N</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
     <p>The timing values on this page are reference values used by Scanline Classic for phase calculations.</p>
 
     <p>It&rsquo;s important to distinguish between timing used as a reference for phase calculations and timing used for frame presentation. The timing values listed here are used to determine intra-field and inter-field phase relationships. They are reference values, not strict requirements that an emulator or display must reproduce exactly. Small deviations in presentation timing primarily affect the rate at which fields are delivered rather than the appearance of the fields themselves. Scanline Classic therefore performs its phase calculations using precise timing references independently of the emulator&rsquo;s reported frame rate or the display&rsquo;s refresh rate.</p>
@@ -51,7 +87,7 @@
 
     <p>If you find an error or have additional information regarding the timings listed here, please report it directly to this website&rsquo;s <a href="https://github.com/anikom15/com-scanlineclassic-http">repository</a>.</p>
 
-    <h2>Canonical Timings</h2>
+    <h2 id="canonical-timings">Canonical Timings</h2>
     <p>The Rec. 601 reference defines a 13.5&nbsp;MHz sampling clock and 858 or 864 total samples per line for 525/60 and 625/50 systems, respectively. The chroma subcarrier frequencies below are independent analog-system frequencies; they do not determine or derive the Rec. 601 sampling clock.</p>
     <p>Source: <a href="https://www.itu.int/rec/R-REC-BT.601/en">ITU-R Recommendation BT.601</a>.</p>
     <p>In the equations, <math aria-label="F sub s"><msub><mi>F</mi><mi>s</mi></msub></math> is the sampling clock; <math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>, <math aria-label="N sub v"><msub><mi>N</mi><mi>v</mi></msub></math>, <math aria-label="N sub field"><msub><mi>N</mi><mtext>field</mtext></msub></math>, and <math aria-label="N sub frame"><msub><mi>N</mi><mtext>frame</mtext></msub></math> are samples per line, lines per field, samples per field, and samples per frame, respectively. <math aria-label="N sub L"><msub><mi>N</mi><mi>L</mi></msub></math> is lines per frame, and <math aria-label="N sub F"><msub><mi>N</mi><mi>F</mi></msub></math> is fields per frame (2 for both systems). <math aria-label="f sub h"><msub><mi>f</mi><mi>h</mi></msub></math>, <math aria-label="f sub v"><msub><mi>f</mi><mi>v</mi></msub></math>, and <math aria-label="f sub frame"><msub><mi>f</mi><mtext>frame</mtext></msub></math> are horizontal, field, and frame rates.</p>
@@ -82,14 +118,396 @@
       <li>Frame rate &ndash; 25&nbsp;Hz (<math aria-label="f sub frame equals F sub s divided by N sub frame"><msub><mi>f</mi><mtext>frame</mtext></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><msub><mi>N</mi><mtext>frame</mtext></msub></mfrac></math>)</li>
     </ul>
 
-    <h2>Consoles</h2>
-    <h3>Generation 4</h3>
-    <h4>Super Famicom (Super Nintendo Entertainment System)</h4>
+    <h2 id="consoles">Consoles</h2>
+    <h3 id="generation-4">Generation 4</h3>
+
+    <h4 id="megadrive">Mega Drive (Genesis)</h4>
+    <p>Mega Drive timings below are based on timing notes written by TmEE.</p>
+    <p>Timing relationships:</p>
+    <ul>
+      <li>The NTSC and PAL-M master clocks are <math aria-label="MCLK equals 15 times f sub sc"><mi>MCLK</mi><mo>=</mo><mn>15</mn><msub><mi>f</mi><mi>sc</mi></msub></math>; the PAL master clock is approximately <math aria-label="MCLK equals 12 times f sub sc"><mi>MCLK</mi><mo>=</mo><mn>12</mn><msub><mi>f</mi><mi>sc</mi></msub></math>, and PAL-N uses <math aria-label="MCLK equals 15 times f sub sc"><mi>MCLK</mi><mo>=</mo><mn>15</mn><msub><mi>f</mi><mi>sc</mi></msub></math>. PAL-M uses the NTSC mode cycle counts, and PAL-N uses the PAL mode cycle counts; each clock frequency is derived from its own nominal subcarrier.</li>
+      <li>All cycle counts are MCLK cycles. An interval of <math aria-label="N cycles"><mi>N</mi></math> cycles lasts <math aria-label="N divided by MCLK"><mi>N</mi><mo>/</mo><mi>MCLK</mi></math> seconds.</li>
+      <li>The H256 pixel rate is <math aria-label="MCLK divided by 10"><mi>MCLK</mi><mo>/</mo><mn>10</mn></math>; the H320 fast-pixel rate is <math aria-label="MCLK divided by 8"><mi>MCLK</mi><mo>/</mo><mn>8</mn></math>.</li>
+      <li>Horizontal frequency is <math aria-label="f sub h equals MCLK divided by N sub h"><msub><mi>f</mi><mi>h</mi></msub><mo>=</mo><mi>MCLK</mi><mo>/</mo><msub><mi>N</mi><mi>h</mi></msub></math>. Field and frame rates are <math aria-label="f sub v equals MCLK divided by N sub field"><msub><mi>f</mi><mi>v</mi></msub><mo>=</mo><mi>MCLK</mi><mo>/</mo><msub><mi>N</mi><mtext>field</mtext></msub></math> and <math aria-label="f sub frame equals MCLK divided by N sub frame"><msub><mi>f</mi><mtext>frame</mtext></msub><mo>=</mo><mi>MCLK</mi><mo>/</mo><msub><mi>N</mi><mtext>frame</mtext></msub></math>, respectively. Progressive modes have equal field and frame cycle counts; interlaced frame cycles are the sum of the two field counts.</li>
+    </ul>
+
+    <h5 id="megadrive-ntsc">NTSC</h5>
+    <h6>All Modes</h6>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 3.579545&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Master clock (MCLK) &ndash; 53.693175&nbsp;MHz</li>
+      <li>H256 pixel rate &ndash; 5.3693175&nbsp;MHz (<math aria-label="MCLK divided by 10"><mi>MCLK</mi><mo>/</mo><mn>10</mn></math>)</li>
+      <li>H320 fast-pixel rate &ndash; 6.711646875&nbsp;MHz (<math aria-label="MCLK divided by 8"><mi>MCLK</mi><mo>/</mo><mn>8</mn></math>)</li>
+      <li>Clock cycles per full line &ndash; 3&#8239;420 (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
+      <li>Clock cycles per blanked half line (H256, H320) &ndash; 1&#8239;710, 1&#8239;710</li>
+      <li>Clock cycles per border/unblanked half line (H256, H320) &ndash; 1&#8239;710, 1&#8239;740</li>
+      <li>Horizontal frequency &ndash; 15.69976&nbsp;kHz (<math aria-label="MCLK divided by 3420"><mi>MCLK</mi><mo>/</mo><mn>3&#8239;420</mn></math>)</li>
+      <li>Horizontal frequency, blanked half line &ndash; 31.39952&nbsp;kHz (<math aria-label="MCLK divided by 1710"><mi>MCLK</mi><mo>/</mo><mn>1&#8239;710</mn></math>)</li>
+      <li>Horizontal frequency, border/unblanked half line &ndash; 31.39952&nbsp;kHz H256, 30.85815&nbsp;kHz H320</li>
+    </ul>
+
+    <h6>256x192@60p (SMS Mode)</h6>
+    <ul>
+      <li>H-sync cycles &ndash; 260</li>
+      <li>Horizontal back porch cycles &ndash; 240</li>
+      <li>Left border cycles &ndash; 140</li>
+      <li>Active display cycles &ndash; 2&#8239;560</li>
+      <li>Right border cycles &ndash; 140</li>
+      <li>Horizontal front porch cycles &ndash; 80</li>
+      <li>V-sync full lines &ndash; 3</li>
+      <li>Vertical back porch full lines &ndash; 13</li>
+      <li>Top border lines &ndash; 27</li>
+      <li>Active display lines &ndash; 192</li>
+      <li>Bottom border lines &ndash; 24</li>
+      <li>Vertical front porch full lines &ndash; 3</li>
+      <li>Lines per field &ndash; 262</li>
+      <li>Clock cycles per field &ndash; 896&#8239;040</li>
+      <li>Field rate &ndash; 59.92274&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 896&#8239;040</li>
+      <li>Frame rate &ndash; 59.92274&nbsp;Hz</li>
+    </ul>
+
+    <h6>Line Structure for 256-Wide Modes (H256)</h6>
+    <ul>
+      <li>H-sync cycles &ndash; 260</li>
+      <li>Horizontal back porch cycles &ndash; 250</li>
+      <li>Left border cycles &ndash; 140</li>
+      <li>Active display cycles &ndash; 2&#8239;560</li>
+      <li>Right border cycles &ndash; 140</li>
+      <li>Right blanking cycles &ndash; 70</li>
+      <li>Total cycles per line &ndash; 3&#8239;420</li>
+      <li>Horizontal frequency &ndash; 15.69976&nbsp;kHz</li>
+    </ul>
+
+    <h6>Line Structure for 320-Wide Modes (H320)</h6>
+    <ul>
+      <li>H-sync cycles &ndash; 332</li>
+      <li>Horizontal back porch cycles &ndash; 240</li>
+      <li>Left border cycles &ndash; 104</li>
+      <li>Active display cycles &ndash; 2&#8239;560</li>
+      <li>Right border cycles &ndash; 112</li>
+      <li>Right blanking cycles &ndash; 72</li>
+      <li>Total cycles per line &ndash; 3&#8239;420</li>
+      <li>Horizontal frequency &ndash; 15.69976&nbsp;kHz</li>
+    </ul>
+
+    <h6>256x224@60p (H256)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6</li>
+      <li>Vertical back porch full lines &ndash; 10</li>
+      <li>Top border lines &ndash; 11</li>
+      <li>Active display lines &ndash; 224</li>
+      <li>Bottom border lines &ndash; 8</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 262</li>
+      <li>Clock cycles per field &ndash; 896&#8239;040</li>
+      <li>Field rate &ndash; 59.92274&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 896&#8239;040</li>
+      <li>Frame rate &ndash; 59.92274&nbsp;Hz</li>
+    </ul>
+
+    <h6>320x224@60p (H320)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6</li>
+      <li>Vertical back porch full lines &ndash; 10</li>
+      <li>Top border lines &ndash; 11</li>
+      <li>Active display lines &ndash; 224</li>
+      <li>Bottom border lines &ndash; 8</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 262</li>
+      <li>Clock cycles per field &ndash; 896&#8239;040</li>
+      <li>Field rate &ndash; 59.92274&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 896&#8239;040</li>
+      <li>Frame rate &ndash; 59.92274&nbsp;Hz</li>
+    </ul>
+
+    <h6>256x448@60i (H256)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6 even, 5 odd</li>
+      <li>Vertical back porch full lines &ndash; 10 even, 11 odd</li>
+      <li>Top border lines &ndash; 11</li>
+      <li>Active display lines per field &ndash; 224</li>
+      <li>Bottom border full lines &ndash; 8</li>
+      <li>Bottom border half line &ndash; 1 even, 0 odd</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 262.5</li>
+      <li>Average horizontal frequency &ndash; 15.69976&nbsp;kHz</li>
+      <li>Clock cycles per field &ndash; 897&#8239;750 even, 897&#8239;750 odd</li>
+      <li>Field rate &ndash; 59.80860&nbsp;Hz even, 59.80860&nbsp;Hz odd</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;795&#8239;500</li>
+      <li>Frame rate &ndash; 29.90430&nbsp;Hz</li>
+    </ul>
+
+    <h6>320x448@60i (H320)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6 even, 5 odd</li>
+      <li>Vertical back porch full lines &ndash; 10 even, 11 odd</li>
+      <li>Top border lines &ndash; 11</li>
+      <li>Active display lines per field &ndash; 224</li>
+      <li>Bottom border full lines &ndash; 8</li>
+      <li>Bottom border half line &ndash; 1 even, 0 odd</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 262.5</li>
+      <li>Average horizontal frequency &ndash; 15.69923&nbsp;kHz even, 15.69976&nbsp;kHz odd</li>
+      <li>Clock cycles per field &ndash; 897&#8239;780 even, 897&#8239;750 odd</li>
+      <li>Field rate &ndash; 59.80660&nbsp;Hz even, 59.80860&nbsp;Hz odd</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;795&#8239;530</li>
+      <li>Frame rate &ndash; 29.90380&nbsp;Hz</li>
+    </ul>
+
+    <h6>Output Modes</h6>
+    <ul>
+      <li>256x192@60p (SMS mode)</li>
+      <li>256x224@60p</li>
+      <li>320x224@60p</li>
+      <li>256x448@60i</li>
+      <li>320x448@60i</li>
+    </ul>
+
+    <h5 id="megadrive-pal">PAL</h5>
+    <h6>All Modes</h6>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 4.433618750&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Master clock (MCLK) &ndash; 53.203424&nbsp;MHz</li>
+      <li>H256 pixel rate &ndash; 5.3203424&nbsp;MHz (<math aria-label="MCLK divided by 10"><mi>MCLK</mi><mo>/</mo><mn>10</mn></math>)</li>
+      <li>H320 fast-pixel rate &ndash; 6.650428&nbsp;MHz (<math aria-label="MCLK divided by 8"><mi>MCLK</mi><mo>/</mo><mn>8</mn></math>)</li>
+      <li>Clock cycles per full line &ndash; 3&#8239;420 (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
+      <li>Clock cycles per blanked half line &ndash; 1&#8239;710</li>
+      <li>Clock cycles per border/unblanked half line (H256, H320) &ndash; 1&#8239;710, 1&#8239;740</li>
+      <li>Horizontal frequency &ndash; 15.55656&nbsp;kHz (<math aria-label="MCLK divided by 3420"><mi>MCLK</mi><mo>/</mo><mn>3&#8239;420</mn></math>)</li>
+      <li>Horizontal frequency, blanked half line &ndash; 31.11311&nbsp;kHz (<math aria-label="MCLK divided by 1710"><mi>MCLK</mi><mo>/</mo><mn>1&#8239;710</mn></math>)</li>
+      <li>Horizontal frequency, border/unblanked half line &ndash; 31.11311&nbsp;kHz H256, 30.57668&nbsp;kHz H320</li>
+    </ul>
+
+    <h6>256x192@50p (SMS Mode)</h6>
+    <ul>
+      <li>H-sync cycles &ndash; 260</li>
+      <li>Horizontal back porch cycles &ndash; 240</li>
+      <li>Left border cycles &ndash; 140</li>
+      <li>Active display cycles &ndash; 2&#8239;560</li>
+      <li>Right border cycles &ndash; 140</li>
+      <li>Horizontal front porch cycles &ndash; 80</li>
+      <li>V-sync full lines &ndash; 3</li>
+      <li>Vertical back porch full lines &ndash; 13</li>
+      <li>Top border lines &ndash; 54</li>
+      <li>Active display lines &ndash; 192</li>
+      <li>Bottom border lines &ndash; 48</li>
+      <li>Vertical front porch full lines &ndash; 3</li>
+      <li>Lines per field &ndash; 313</li>
+      <li>Clock cycles per field &ndash; 1&#8239;070&#8239;460</li>
+      <li>Field rate &ndash; 49.70146&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;070&#8239;460</li>
+      <li>Frame rate &ndash; 49.70146&nbsp;Hz</li>
+    </ul>
+
+    <h6>Line Structure for 256-Wide Modes (H256)</h6>
+    <ul>
+      <li>H-sync cycles &ndash; 260</li>
+      <li>Horizontal back porch cycles &ndash; 250</li>
+      <li>Left border cycles &ndash; 140</li>
+      <li>Active display cycles &ndash; 2&#8239;560</li>
+      <li>Right border cycles &ndash; 140</li>
+      <li>Right blanking cycles &ndash; 70</li>
+      <li>Total cycles per line &ndash; 3&#8239;420</li>
+      <li>Horizontal frequency &ndash; 15.55656&nbsp;kHz</li>
+    </ul>
+
+    <h6>Line Structure for 320-Wide Modes (H320)</h6>
+    <ul>
+      <li>H-sync cycles &ndash; 332</li>
+      <li>Horizontal back porch cycles &ndash; 240</li>
+      <li>Left border cycles &ndash; 104</li>
+      <li>Active display cycles &ndash; 2&#8239;560</li>
+      <li>Right border cycles &ndash; 112</li>
+      <li>Right blanking cycles &ndash; 72</li>
+      <li>Total cycles per line &ndash; 3&#8239;420</li>
+      <li>Horizontal frequency &ndash; 15.55656&nbsp;kHz</li>
+    </ul>
+
+    <h6>256x224@50p (H256)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6</li>
+      <li>Vertical back porch full lines &ndash; 10</li>
+      <li>Top border lines &ndash; 38</li>
+      <li>Active display lines &ndash; 224</li>
+      <li>Bottom border lines &ndash; 32</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 313</li>
+      <li>Clock cycles per field &ndash; 1&#8239;070&#8239;460</li>
+      <li>Field rate &ndash; 49.70146&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;070&#8239;460</li>
+      <li>Frame rate &ndash; 49.70146&nbsp;Hz</li>
+    </ul>
+
+    <h6>320x224@50p (H320)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6</li>
+      <li>Vertical back porch full lines &ndash; 10</li>
+      <li>Top border lines &ndash; 38</li>
+      <li>Active display lines &ndash; 224</li>
+      <li>Bottom border lines &ndash; 32</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 313</li>
+      <li>Clock cycles per field &ndash; 1&#8239;070&#8239;460</li>
+      <li>Field rate &ndash; 49.70146&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;070&#8239;460</li>
+      <li>Frame rate &ndash; 49.70146&nbsp;Hz</li>
+    </ul>
+
+    <h6>256x240@50p (H256)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6</li>
+      <li>Vertical back porch full lines &ndash; 10</li>
+      <li>Top border lines &ndash; 30</li>
+      <li>Active display lines &ndash; 240</li>
+      <li>Bottom border lines &ndash; 24</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 313</li>
+      <li>Clock cycles per field &ndash; 1&#8239;070&#8239;460</li>
+      <li>Field rate &ndash; 49.70146&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;070&#8239;460</li>
+      <li>Frame rate &ndash; 49.70146&nbsp;Hz</li>
+    </ul>
+
+    <h6>320x240@50p (H320)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6</li>
+      <li>Vertical back porch full lines &ndash; 10</li>
+      <li>Top border lines &ndash; 30</li>
+      <li>Active display lines &ndash; 240</li>
+      <li>Bottom border lines &ndash; 24</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 313</li>
+      <li>Clock cycles per field &ndash; 1&#8239;070&#8239;460</li>
+      <li>Field rate &ndash; 49.70146&nbsp;Hz</li>
+      <li>Clock cycles per frame &ndash; 1&#8239;070&#8239;460</li>
+      <li>Frame rate &ndash; 49.70146&nbsp;Hz</li>
+    </ul>
+
+    <h6>256x448@50i (H256)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6 even, 5 odd</li>
+      <li>Vertical back porch full lines &ndash; 10 even, 11 odd</li>
+      <li>Top border lines &ndash; 38</li>
+      <li>Active display lines per field &ndash; 224</li>
+      <li>Bottom border full lines &ndash; 31</li>
+      <li>Bottom border half line &ndash; 1 even, 0 odd</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 312.5</li>
+      <li>Average horizontal frequency &ndash; 15.55656&nbsp;kHz</li>
+      <li>Clock cycles per field &ndash; 1&#8239;068&#8239;750 even, 1&#8239;068&#8239;750 odd</li>
+      <li>Field rate &ndash; 49.78098&nbsp;Hz even, 49.78098&nbsp;Hz odd</li>
+      <li>Clock cycles per frame &ndash; 2&#8239;137&#8239;500</li>
+      <li>Frame rate &ndash; 24.89049&nbsp;Hz</li>
+    </ul>
+
+    <h6>320x448@50i (H320)</h6>
+    <ul>
+      <li>V-sync half lines &ndash; 6</li>
+      <li>Vertical back porch half lines &ndash; 6 even, 5 odd</li>
+      <li>Vertical back porch full lines &ndash; 10 even, 11 odd</li>
+      <li>Top border lines &ndash; 38</li>
+      <li>Active display lines per field &ndash; 224</li>
+      <li>Bottom border full lines &ndash; 31</li>
+      <li>Bottom border half line &ndash; 1 even, 0 odd</li>
+      <li>Vertical front porch half lines &ndash; 6</li>
+      <li>Lines per field &ndash; 312.5</li>
+      <li>Average horizontal frequency &ndash; 15.55612&nbsp;kHz even, 15.55656&nbsp;kHz odd</li>
+      <li>Clock cycles per field &ndash; 1&#8239;068&#8239;780 even, 1&#8239;068&#8239;750 odd</li>
+      <li>Field rate &ndash; 49.77958&nbsp;Hz even, 49.78098&nbsp;Hz odd</li>
+      <li>Clock cycles per frame &ndash; 2&#8239;137&#8239;530</li>
+      <li>Frame rate &ndash; 24.89014&nbsp;Hz</li>
+    </ul>
+
+    <h6>Output Modes</h6>
+    <ul>
+      <li>256x192@50p (SMS mode)</li>
+      <li>256x224@50p</li>
+      <li>320x224@50p</li>
+      <li>256x240@50p</li>
+      <li>320x240@50p</li>
+      <li>256x448@50i</li>
+      <li>320x448@50i</li>
+    </ul>
+
+    <h5 id="megadrive-pal-m">PAL-M</h5>
+    <p>PAL-M uses the NTSC line structures, cycle counts, and field composition. The clock frequency is derived from the PAL-M subcarrier.</p>
+    <h6>All Modes</h6>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 3.575611&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Master clock (MCLK) &ndash; 53.634165&nbsp;MHz (<math aria-label="MCLK equals 15 times f sub sc"><mi>MCLK</mi><mo>=</mo><mn>15</mn><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>H256 pixel rate &ndash; 5.3634165&nbsp;MHz (<math aria-label="MCLK divided by 10"><mi>MCLK</mi><mo>/</mo><mn>10</mn></math>)</li>
+      <li>H320 fast-pixel rate &ndash; 6.704270625&nbsp;MHz (<math aria-label="MCLK divided by 8"><mi>MCLK</mi><mo>/</mo><mn>8</mn></math>)</li>
+      <li>Clock cycles per full line &ndash; 3&#8239;420</li>
+      <li>Horizontal frequency &ndash; 15.68250&nbsp;kHz</li>
+      <li>Horizontal frequency, blanked half line &ndash; 31.36501&nbsp;kHz</li>
+      <li>Horizontal frequency, border/unblanked half line &ndash; 31.36501&nbsp;kHz H256, 30.82423&nbsp;kHz H320</li>
+    </ul>
+    <h6>Progressive Modes</h6>
+    <ul>
+      <li>256x192 SMS, 256x224, and 320x224 &ndash; 896&#8239;040 cycles per field/frame; 59.85689&nbsp;Hz field and frame rate</li>
+    </ul>
+    <h6>Interlaced Modes</h6>
+    <ul>
+      <li>256x448 &ndash; 897&#8239;750 cycles per field; 59.74287&nbsp;Hz field rate; 1&#8239;795&#8239;500 cycles per frame; 29.87144&nbsp;Hz frame rate</li>
+      <li>320x448 &ndash; 897&#8239;780 cycles even, 897&#8239;750 odd; 59.74088&nbsp;Hz even, 59.74287&nbsp;Hz odd field rate; 1&#8239;795&#8239;530 cycles per frame; 29.87094&nbsp;Hz frame rate</li>
+    </ul>
+    <h6>Output Modes</h6>
+    <ul>
+      <li>256x192@60p (SMS mode)</li>
+      <li>256x224@60p</li>
+      <li>320x224@60p</li>
+      <li>256x448@60i</li>
+      <li>320x448@60i</li>
+    </ul>
+
+    <h5 id="megadrive-pal-n">PAL-N</h5>
+    <p>PAL-N uses the PAL line structures, cycle counts, and field composition. The clock frequency is derived from the PAL-N subcarrier.</p>
+    <h6>All Modes</h6>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 3.58205625&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Master clock (MCLK) &ndash; 53.73084375&nbsp;MHz (<math aria-label="MCLK equals 15 times f sub sc"><mi>MCLK</mi><mo>=</mo><mn>15</mn><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>H256 pixel rate &ndash; 5.373084375&nbsp;MHz (<math aria-label="MCLK divided by 10"><mi>MCLK</mi><mo>/</mo><mn>10</mn></math>)</li>
+      <li>H320 fast-pixel rate &ndash; 6.71635546875&nbsp;MHz (<math aria-label="MCLK divided by 8"><mi>MCLK</mi><mo>/</mo><mn>8</mn></math>)</li>
+      <li>Clock cycles per full line &ndash; 3&#8239;420</li>
+      <li>Horizontal frequency &ndash; 15.71077&nbsp;kHz</li>
+      <li>Horizontal frequency, blanked half line &ndash; 31.42155&nbsp;kHz</li>
+      <li>Horizontal frequency, border/unblanked half line &ndash; 31.42155&nbsp;kHz H256, 30.87980&nbsp;kHz H320</li>
+    </ul>
+    <h6>Progressive Modes</h6>
+    <ul>
+      <li>256x192 SMS, 256x224, and 320x224 &ndash; 1&#8239;070&#8239;460 cycles per field/frame; 50.19416&nbsp;Hz field and frame rate</li>
+    </ul>
+    <h6>Interlaced Modes</h6>
+    <ul>
+      <li>256x448 &ndash; 1&#8239;068&#8239;750 cycles per field; 50.27447&nbsp;Hz field rate; 2&#8239;137&#8239;500 cycles per frame; 25.13724&nbsp;Hz frame rate</li>
+      <li>320x448 &ndash; 1&#8239;068&#8239;780 cycles even, 1&#8239;068&#8239;750 odd; 50.27306&nbsp;Hz even, 50.27447&nbsp;Hz odd field rate; 2&#8239;137&#8239;530 cycles per frame; 25.13688&nbsp;Hz frame rate</li>
+    </ul>
+    <h6>Output Modes</h6>
+    <ul>
+      <li>256x192@50p (SMS mode)</li>
+      <li>256x224@50p</li>
+      <li>320x224@50p</li>
+      <li>256x448@50i</li>
+      <li>320x448@50i</li>
+    </ul>
+
+    <h4 id="super-famicom">Super Famicom (Super Nintendo Entertainment System)</h4>
 
     <p>NTSC and PAL timings were derived from the <a href="https://snes.nesdev.org/wiki/Timing#Reference">SNESdev Wiki Timing Reference</a>.</p>
     <p>PAL-M timings were derived using extrapolations derived from the <a href="https://retrotechwiki.com/index.php?section=1&title=Super_Famicom_Maintenance_Guide">Retro Tech Collection: Super Famicom Maintenance Guide</a>.</p>
+    <p>PAL-M retains NTSC mode cycles and PAL-N retains PAL mode cycles; their clock frequencies are derived from their respective nominal subcarriers.</p>
 
-    <h5>NTSC</h5>
+    <h5 id="sfc-ntsc">NTSC</h5>
 
     <h6 id="ntsc-all-modes">All Modes</h6>
     <ul>
@@ -131,7 +549,7 @@
       <li>512x478@60i</li>
     </ul>
 
-    <h5>PAL</h5>
+    <h5 id="sfc-pal">PAL</h5>
 
     <h6>All Modes</h6>
     <ul>
@@ -173,7 +591,7 @@
       <li>512x478@50i</li>
     </ul>
 
-    <h5>PAL-M</h5>
+    <h5 id="sfc-pal-m">PAL-M</h5>
 
     <h6>All Modes</h6>
     <ul>
@@ -214,6 +632,49 @@
       <li>512x448@60i</li>
       <li>512x478@60i</li>
     </ul>
+
+    <h5 id="sfc-pal-n">PAL-N</h5>
+
+    <h6>All Modes</h6>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 3.58205625&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Pixel clock &ndash; 17.193870&nbsp;MHz (<math aria-label="F sub s equals 24 fifths f sub sc"><msub><mi>F</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn>24</mn><mn>5</mn></mfrac><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Normal clock cycles per line &ndash; 1364 (same as PAL) (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
+      <li>Normal horizontal frequency &ndash; 12.60547654&nbsp;kHz (<math aria-label="f sub h equals F sub s divided by N sub h"><msub><mi>f</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><msub><mi>N</mi><mi>h</mi></msub></mfrac></math>)</li>
+    </ul>
+
+    <h6>Non-Interlaced Modes</h6>
+    <ul>
+      <li>Line 312, clock cycles &ndash; 1364 (same as PAL)</li>
+      <li>Line 312, horizontal frequency &ndash; 12.60547654&nbsp;kHz</li>
+      <li>Lines per field &ndash; 312</li>
+      <li>Clock cycles per field &ndash; 425&#8239;568</li>
+      <li>Field rate &ndash; 40.40216840&nbsp;Hz</li>
+    </ul>
+
+    <h6>Interlaced Modes</h6>
+    <ul>
+      <li>Line 312, clock cycles &ndash; 1368 odd, 1364 even (same as PAL)</li>
+      <li>Line 312, horizontal frequency &ndash; 12.56861842&nbsp;kHz odd, 12.60547654&nbsp;kHz even</li>
+      <li>Lines per field &ndash; 312 odd, 313 even</li>
+      <li>Clock cycles per field &ndash; 425&#8239;572 odd, 426&#8239;932 even</li>
+      <li>Clock cycles per frame &ndash; 852&#8239;504</li>
+      <li>Field rate &ndash; 40.40178865&nbsp;Hz odd, 40.27308799&nbsp;Hz even</li>
+      <li>Frame rate &ndash; 20.16866783&nbsp;Hz</li>
+    </ul>
+
+    <h6>Output Modes</h6>
+    <ul>
+      <li>256x224@40p</li>
+      <li>256x239@40p</li>
+      <li>512x224@40p</li>
+      <li>256x448@40i</li>
+      <li>512x239@40p</li>
+      <li>256x478@40i</li>
+      <li>512x448@40i</li>
+      <li>512x478@40i</li>
+    </ul>
+
   </main>
   <footer>
     <hr>
