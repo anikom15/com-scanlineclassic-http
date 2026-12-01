@@ -508,6 +508,26 @@
     <p>PAL-M timings were derived using extrapolations derived from the <a href="https://retrotechwiki.com/index.php?section=1&title=Super_Famicom_Maintenance_Guide">Retro Tech Collection: Super Famicom Maintenance Guide</a>.</p>
     <p>PAL-M retains NTSC mode cycles and PAL-N retains PAL mode cycles; their clock frequencies are derived from their respective nominal subcarriers.</p>
 
+    <h5 id="sfc-horizontal-structure">Horizontal Structure</h5>
+    <ul>
+      <li>Clock cycles per line &ndash; 1364 (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
+      <li>H-sync &ndash; 100 clock cycles</li>
+      <li>Horizontal back porch &ndash; 152 clock cycles</li>
+      <li>Picture starts at &ndash; clock 252, zero-based</li>
+      <li>Active picture &ndash; 1024 clock cycles</li>
+      <li>Trailing blank &ndash; 88 clock cycles</li>
+    </ul>
+
+    <h5 id="sfc-vertical-structure">Vertical Structure</h5>
+    <ul>
+      <li>V-sync &ndash; 3 lines</li>
+      <li>Vertical back porch &ndash; 15 lines</li>
+      <li>Picture starts at &ndash; line 19</li>
+      <li>224-line picture &ndash; lines 19 through 242, leaving 20 blank lines at the bottom of a 262-line field</li>
+      <li>239-line picture &ndash; lines 19 through 257, leaving 5 blank lines at the bottom of a 262-line field</li>
+      <li>Interlaced fields &ndash; unused picture lines and additional field lines remain blank at the bottom</li>
+    </ul>
+
     <h5 id="sfc-ntsc">NTSC</h5>
 
     <h6 id="ntsc-all-modes">All Modes</h6>
@@ -639,41 +659,41 @@
     <h6>All Modes</h6>
     <ul>
       <li>Chroma subcarrier frequency &ndash; 3.58205625&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
-      <li>Pixel clock &ndash; 17.193870&nbsp;MHz (<math aria-label="F sub s equals 24 fifths f sub sc"><msub><mi>F</mi><mi>s</mi></msub><mo>=</mo><mfrac><mn>24</mn><mn>5</mn></mfrac><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Pixel clock &ndash; 21.4923375&nbsp;MHz (<math aria-label="F sub s equals 6 f sub sc"><msub><mi>F</mi><mi>s</mi></msub><mo>=</mo><mn>6</mn><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
       <li>Normal clock cycles per line &ndash; 1364 (same as PAL) (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
-      <li>Normal horizontal frequency &ndash; 12.60547654&nbsp;kHz (<math aria-label="f sub h equals F sub s divided by N sub h"><msub><mi>f</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><msub><mi>N</mi><mi>h</mi></msub></mfrac></math>)</li>
+      <li>Normal horizontal frequency &ndash; 15.75684567&nbsp;kHz (<math aria-label="f sub h equals F sub s divided by N sub h"><msub><mi>f</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><msub><mi>N</mi><mi>h</mi></msub></mfrac></math>)</li>
     </ul>
 
     <h6>Non-Interlaced Modes</h6>
     <ul>
       <li>Line 312, clock cycles &ndash; 1364 (same as PAL)</li>
-      <li>Line 312, horizontal frequency &ndash; 12.60547654&nbsp;kHz</li>
+      <li>Line 312, horizontal frequency &ndash; 15.75684567&nbsp;kHz</li>
       <li>Lines per field &ndash; 312</li>
       <li>Clock cycles per field &ndash; 425&#8239;568</li>
-      <li>Field rate &ndash; 40.40216840&nbsp;Hz</li>
+      <li>Field rate &ndash; 50.50271050&nbsp;Hz</li>
     </ul>
 
     <h6>Interlaced Modes</h6>
     <ul>
-      <li>Line 312, clock cycles &ndash; 1368 odd, 1364 even (same as PAL)</li>
-      <li>Line 312, horizontal frequency &ndash; 12.56861842&nbsp;kHz odd, 12.60547654&nbsp;kHz even</li>
+      <li>Line 18, clock cycles &ndash; 1368 odd, 1364 even (same as PAL)</li>
+      <li>Line 18, horizontal frequency &ndash; 15.71077303&nbsp;kHz odd, 15.75684567&nbsp;kHz even</li>
       <li>Lines per field &ndash; 312 odd, 313 even</li>
       <li>Clock cycles per field &ndash; 425&#8239;572 odd, 426&#8239;932 even</li>
       <li>Clock cycles per frame &ndash; 852&#8239;504</li>
-      <li>Field rate &ndash; 40.40178865&nbsp;Hz odd, 40.27308799&nbsp;Hz even</li>
-      <li>Frame rate &ndash; 20.16866783&nbsp;Hz</li>
+      <li>Field rate &ndash; 50.50223581&nbsp;Hz odd, 50.34135998&nbsp;Hz even</li>
+      <li>Frame rate &ndash; 25.21083479&nbsp;Hz</li>
     </ul>
 
     <h6>Output Modes</h6>
     <ul>
-      <li>256x224@40p</li>
-      <li>256x239@40p</li>
-      <li>512x224@40p</li>
-      <li>256x448@40i</li>
-      <li>512x239@40p</li>
-      <li>256x478@40i</li>
-      <li>512x448@40i</li>
-      <li>512x478@40i</li>
+      <li>256x224@50p</li>
+      <li>256x239@50p</li>
+      <li>512x224@50p</li>
+      <li>256x448@50i</li>
+      <li>512x239@50p</li>
+      <li>256x478@50i</li>
+      <li>512x448@50i</li>
+      <li>512x478@50i</li>
     </ul>
 
     <h4 id="neo-geo">Neo Geo</h4>
