@@ -77,3 +77,12 @@ hr { border: 0; border-top: 1px solid #777; margin: 1.5rem 0; }
 li { margin: .8rem 0; }
 li span { display: block; color: #c8c8c8; }
 footer { clear: both; color: #bdbdbd; font-size: .85rem; }
+
+.overline {
+  text-decoration: overline;
+}
+
+li span.overline {
+  display: inline;
+  color: inherit;
+}

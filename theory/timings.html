@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reference timings for Super Famicom and Mega Drive (Genesis) systems, including NTSC, PAL, PAL-M, and PAL-N clock, scanline, field, and frame rates.">
+  <meta name="description" content="Reference timings for Mega Drive (Genesis), Super Famicom, and Neo Geo systems, including NTSC, PAL, PAL-M, PAL-N, MVS, and AES clock, scanline, field, and frame rates.">
   <meta name="color-scheme" content="dark">
   <title>Estimated Timings | Scanline Classic Reference</title>
   <link rel="canonical" href="https://www.scanlineclassic.com/theory/timings.html">
@@ -59,6 +59,7 @@
                     <li><a href="#sfc-pal-n">PAL-N</a></li>
                   </ul>
                 </li>
+                <li><a href="#neo-geo">Neo Geo</a></li>
               </ul>
             </li>
           </ul>
@@ -674,6 +675,59 @@
       <li>512x448@40i</li>
       <li>512x478@40i</li>
     </ul>
+
+    <h4 id="neo-geo">Neo Geo</h4>
+
+    <p>Reference: <a href="https://nicole.express/2023/why-does-this-cd-exist.html">Why Does This CD Exist?</a></p>
+
+    <p>The Neo Geo has two timings depending on the system: MVS and AES. There is only one output mode on the system, which makes it easy to derive from only a few constants.</p>
+
+    <h5>Horizontal Structure</h5>
+    <ul>
+      <li>Clock cycles per pixel &ndash; 4</li>
+      <li>Pixels per line &ndash; 384</li>
+      <li>Clock cycles per line &ndash; 1536 (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
+      <li>H-sync &ndash; 112 clock cycles</li>
+      <li>Back porch &ndash; 118 clock cycles</li>
+      <li>Active area &ndash; 1280 clock cycles</li>
+      <li>Front porch &ndash; 26 clock cycles</li>
+    </ul>
+
+    <h5>Vertical Structure</h5>
+    <ul>
+      <li>V-sync &ndash; 8 lines</li>
+      <li>Back porch &ndash; 16 lines</li>
+      <li>Active area &ndash; 224 lines</li>
+      <li>Front porch &ndash; 16 lines</li>
+      <li>Lines per field &ndash; 264 (<math aria-label="N sub v"><msub><mi>N</mi><mi>v</mi></msub></math>)</li>
+      <li>Clock cycles per field &ndash; 405&#8239;504 (<math aria-label="N equals N sub h times N sub v"><mi>N</mi><mo>=</mo><msub><mi>N</mi><mi>h</mi></msub><msub><mi>N</mi><mi>v</mi></msub></math>)</li>
+    </ul>
+
+    <h5>MVS Field Timing</h5>
+
+    <p>These timings are exact. Actual timing is subject to particular hardware tolerances.</p>
+    <ul>
+      <li>Master clock &ndash; 24&nbsp;MHz (<math aria-label="F sub s"><msub><mi>F</mi><mi>s</mi></msub></math>)</li>
+      <li>Horizontal frequency &ndash; 15.625&nbsp;kHz (<math aria-label="f sub h equals F sub s divided by N sub h"><msub><mi>f</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><msub><mi>N</mi><mi>h</mi></msub></mfrac></math>)</li>
+      <li>Field rate &ndash; 59.185<span class="overline" aria-label="60 repeating">60</span>&nbsp;Hz (<math aria-label="f sub v equals F sub s divided by N"><msub><mi>f</mi><mi>v</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><mi>N</mi></mfrac></math>)</li>
+    </ul>
+
+    <h5>AES Field Timing</h5>
+
+    <p>The AES has a two-oscillator design. The subcarrier and master clock frequencies are independent.</p>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 3.579545&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Master clock &ndash; 24.167829&nbsp;MHz (<math aria-label="F sub s"><msub><mi>F</mi><mi>s</mi></msub></math>)</li>
+      <li>Horizontal frequency &ndash; 15.734264&nbsp;kHz (<math aria-label="f sub h"><msub><mi>f</mi><mi>h</mi></msub></math>)</li>
+      <li>Field rate &ndash; 59.599484&nbsp;Hz (<math aria-label="f sub v"><msub><mi>f</mi><mi>v</mi></msub></math>)</li>
+    </ul>
+
+    <h5>Output Mode</h5>
+    <ul>
+      <li>320x224@60p</li>
+    </ul>
+
+    <p>The standard MVS bezel covers about 16 pixels of the horizontal area, 8 pixels on each side. Many games use this space for rendering, so it&rsquo;s sometimes reported that the Neo Geo has a resolution of 304x224. However, it&rsquo;s completely up to the software in how to use this area.</p>
 
   </main>
   <footer>
