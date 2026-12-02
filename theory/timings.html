@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reference timings for Mega Drive (Genesis), Super Famicom, and Neo Geo systems, including NTSC, PAL, PAL-M, PAL-N, MVS, and AES clock, scanline, field, and frame rates.">
+  <meta name="description" content="Reference timings for PC Engine, Mega Drive (Genesis), Super Famicom, and Neo Geo systems, including NTSC, PAL, PAL-M, PAL-N, MVS, and AES clock, scanline, field, and frame rates.">
   <meta name="color-scheme" content="dark">
   <title>Estimated Timings | Scanline Classic Reference</title>
   <link rel="canonical" href="https://www.scanlineclassic.com/theory/timings.html">
@@ -43,6 +43,14 @@
           <ul>
             <li><a href="#generation-4">Generation 4</a>
               <ul>
+                <li><a href="#pc-engine">PC Engine (TurboGrafx-16)</a>
+                  <ul>
+                    <li><a href="#pc-engine-horizontal">Horizontal Structure</a></li>
+                    <li><a href="#pc-engine-vertical">Vertical Structure</a></li>
+                    <li><a href="#pc-engine-field">Field Timing</a></li>
+                    <li><a href="#pc-engine-output">Output Modes</a></li>
+                  </ul>
+                </li>
                 <li><a href="#megadrive">Mega Drive (Genesis)</a>
                   <ul>
                     <li><a href="#megadrive-ntsc">NTSC</a></li>
@@ -121,6 +129,57 @@
 
     <h2 id="consoles">Consoles</h2>
     <h3 id="generation-4">Generation 4</h3>
+
+    <h4 id="pc-engine">PC Engine (TurboGrafx-16)</h4>
+    <p>Reference: <a href="https://pcengine.proboards.com/thread/639/screen-resolution-setup-sprite-limits">Screen resolution setup and sprite limits</a></p>
+
+    <p>The PC Engine&rsquo;s timing can be controlled by setting bit 2 of the VCE CR, which sets the vertical lines to either 262 or 263. These timings apply to all variants of the PC Engine, including the CoreGrafx and SuperGrafx. Add-ons such as the AV Booster and CD-ROM<sup>2</sup> do not alter the timing.</p>
+
+    <p>The horizontal active area is variable. There are no defined front porch, back porch, or border areas. Software can draw as many pixels as it wants within the time provided by H-sync.</p>
+
+    <h5 id="pc-engine-horizontal">Horizontal Structure</h5>
+    <ul>
+      <li>Clock cycles per line &ndash; 1365 (<math aria-label="N sub h"><msub><mi>N</mi><mi>h</mi></msub></math>)</li>
+      <li>H-sync &ndash; 237 clock cycles</li>
+      <li>Active area &ndash; 1128 clock cycles</li>
+    </ul>
+
+    <h5 id="pc-engine-vertical">Vertical Structure</h5>
+    <ul>
+      <li>V-sync &ndash; 3 lines</li>
+      <li>Vertical back porch &ndash; 14 lines</li>
+      <li>Active area &ndash; 242 lines</li>
+    </ul>
+
+    <h6>CR bit 2 set to 0</h6>
+    <ul>
+      <li>Vertical front porch &ndash; 3 lines</li>
+      <li>Lines per field &ndash; 262 (<math aria-label="N sub v"><msub><mi>N</mi><mi>v</mi></msub></math>)</li>
+      <li>Clock cycles per field &ndash; 357&#8239;630 (<math aria-label="N equals N sub h times N sub v"><mi>N</mi><mo>=</mo><msub><mi>N</mi><mi>h</mi></msub><msub><mi>N</mi><mi>v</mi></msub></math>)</li>
+    </ul>
+
+    <h6>CR bit 2 set to 1</h6>
+    <ul>
+      <li>Vertical back porch &ndash; 4 lines</li>
+      <li>Lines per field &ndash; 263</li>
+      <li>Clock cycles per field &ndash; 358&#8239;995 (<math aria-label="N equals N sub h times N sub v"><mi>N</mi><mo>=</mo><msub><mi>N</mi><mi>h</mi></msub><msub><mi>N</mi><mi>v</mi></msub></math>)</li>
+    </ul>
+
+    <h5 id="pc-engine-field">Field Timing</h5>
+    <ul>
+      <li>Chroma subcarrier frequency &ndash; 3.579545&nbsp;MHz (<math aria-label="f sub sc"><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Pixel clock &ndash; 21.47727&nbsp;MHz (<math aria-label="F sub s equals 6 f sub sc"><msub><mi>F</mi><mi>s</mi></msub><mo>=</mo><mn>6</mn><msub><mi>f</mi><mi>sc</mi></msub></math>)</li>
+      <li>Horizontal frequency &ndash; 15.73426&nbsp;kHz (<math aria-label="f sub h equals F sub s divided by N sub h"><msub><mi>f</mi><mi>h</mi></msub><mo>=</mo><mfrac><msub><mi>F</mi><mi>s</mi></msub><msub><mi>N</mi><mi>h</mi></msub></mfrac></math>)</li>
+      <li>Field rate, CR bit 2 set to 0 &ndash; 60.05444&nbsp;Hz</li>
+      <li>Field rate, CR bit 2 set to 1 &ndash; 59.82610&nbsp;Hz</li>
+    </ul>
+
+    <h5 id="pc-engine-output">Output Modes</h5>
+    <ul>
+      <li>282x242@60p</li>
+      <li>376x242@60p</li>
+      <li>564x242@60p</li>
+    </ul>
 
     <h4 id="megadrive">Mega Drive (Genesis)</h4>
     <p>Mega Drive timings below are based on timing notes written by TmEE.</p>
